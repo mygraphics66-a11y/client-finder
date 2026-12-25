@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Client Finder helps freelancers discover public design opportunities and organize potential clients.">
+<title>Client Finder — Global Opportunity Search</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e5eaf2;--blue:#315efb;--blue2:#2449ce;--soft:#edf2ff;--green:#13865c;--red:#c24141;--shadow:0 12px 35px rgba(28,44,82,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#14213d,#294c9b);color:white;padding:25px max(22px,calc((100% - 1160px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:22px;font-weight:850;letter-spacing:.11em}.tag{font-size:12px;color:#dbe5ff;border:1px solid #ffffff45;border-radius:30px;padding:6px 11px}
+.hero{max-width:1160px;margin:30px auto 0}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px}.hero p{color:#dce5fb;max-width:700px;margin:0}
+main{max-width:1160px;margin:28px auto;padding:0 18px 50px}.layout{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}h2{font-size:18px;margin:0 0 16px}label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,select{width:100%;border:1px solid #d8dfeb;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315efb18}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--blue);color:white;width:100%;margin-top:18px}.primary:hover{background:var(--blue2)}.secondary{background:var(--soft);color:var(--blue)}.danger{background:#fff0f0;color:var(--red)}
+.hint{font-size:12px;color:var(--muted);margin:9px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{padding:13px;background:#f8faff;border:1px solid var(--line);border-radius:12px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}.toolbar input{flex:1;min-width:180px}.toolbar button{white-space:nowrap}
+.results{display:grid;gap:12px}.empty{border:1px dashed #cbd5e1;border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+.lead{border:1px solid var(--line);border-radius:14px;padding:15px;display:grid;gap:9px}.leadhead{display:flex;justify-content:space-between;gap:12px;align-items:start}.lead h3{margin:0;font-size:16px}.meta{font-size:12px;color:var(--muted)}.pill{font-size:11px;border-radius:30px;padding:4px 8px;background:#eef2ff;color:#3152b9;white-space:nowrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button,.actions a{font-size:12px;padding:8px 10px}.lead select{max-width:180px;padding:7px;font-size:12px}
+.note{background:#fff8e8;border:1px solid #f3dfad;color:#75551b;border-radius:12px;padding:12px;font-size:12px;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{margin-top:22px}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">CLIENT FINDER</div><div class="tag">GLOBAL DESIGN OPPORTUNITIES</div></div>
+  <section class="hero"><h1>Find your next<br>design opportunity.</h1><p>Search public job boards and business listings for people actively looking for design help. Save promising leads and track your outreach in one place.</p></section>
+</header>
+<main>
+<div class="layout">
+<section class="card">
+<h2>Search opportunities</h2>
+<form id="searchForm">
+<label for="country">Country or region</label><input id="country" value="Worldwide" placeholder="e.g. United States">
+<label for="city">City (optional)</label><input id="city" placeholder="e.g. Dubai">
+<label for="role">Design service</label>
+<select id="role">
+<option>Social Media Designer</option><option>Graphic Designer</option><option>Logo Designer</option><option>Brand Identity Designer</option><option>Packaging Designer</option><option>Photoshop Designer</option><option>Illustrator Designer</option><option>All Graphic Design Jobs</option>
+</select>
+<label for="kind">Opportunity type</label>
+<select id="kind"><option>Freelance projects</option><option>Full-time jobs</option><option>Part-time jobs</option><option>Direct client requests</option><option>All opportunities</option></select>
+<label for="work">Work arrangement</label>
+<select id="work"><option>Remote only</option><option>Remote and onsite</option><option>Onsite only</option></select>
+<label for="budget">Budget filter</label>
+<select id="budget"><option>Any budget</option><option>Paid opportunities only</option><option>$50 or more</option><option>$100 or more</option><option>$500 or more</option></select>
+<label for="limit">Target result count</label>
+<select id="limit"><option>10</option><option>5</option><option>20</option></select>
+<button class="primary" type="submit">⌕ Search the web</button>
+<p class="hint">Search opens carefully prepared public-web searches in new tabs. Review each result and save genuine opportunities below.</p>
+</form>
+<div class="note"><b>Honest results policy</b><br>This free static version does not scrape websites or have a paid search API. It cannot guarantee that a listing is active or that a business wants a designer. Always verify the original post before contacting anyone.</div>
+</section>
+<section class="card">
+<h2>Your lead workspace</h2>
+<div class="stats">
+<div class="stat"><b id="total">0</b><span>Saved leads</span></div>
+<div class="stat"><b id="contacted">0</b><span>Contacted</span></div>
+<div class="stat"><b id="interested">0</b><span>Interested</span></div>
+</div>
+<div class="toolbar"><input id="filter" placeholder="Search saved leads..."><button class="secondary" id="export">Export CSV</button></div>
+<div id="results" class="results"><div class="empty">No saved leads yet.<br>Use the search panel, review results, then add suitable opportunities here.</div></div>
+</section>
+</div>
+</main>
+<footer>CLIENT FINDER · Public information research and lead organization</footer>
+<script>
+const $=id=>document.getElementById(id);
+const storeKey='clientFinderLeadsV1';
+let leads=[];
+try{leads=JSON.parse(localStorage.getItem(storeKey)||'[]');if(!Array.isArray(leads))leads=[]}catch(e){leads=[]}
+function save(){localStorage.setItem(storeKey,JSON.stringify(leads));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('total').textContent=leads.length;
+ $('contacted').textContent=leads.filter(x=>x.status==='Contacted').length;
+ $('interested').textContent=leads.filter(x=>x.status==='Interested').length;
+ const q=$('filter').value.toLowerCase();
+ const list=leads.filter(x=>(x.name+' '+x.company+' '+x.country+' '+x.role).toLowerCase().includes(q));
+ $('results').innerHTML=list.length?list.map(x=>`<article class="lead">
+ <div class="leadhead"><div><h3>${esc(x.name||'Untitled opportunity')}</h3><div class="meta">${esc(x.company||'Organization not specified')} · ${esc(x.country||'Location unavailable')}</div></div><span class="pill">${esc(x.status)}</span></div>
+ <div class="meta">${esc(x.role||'Design opportunity')} · ${esc(x.type||'Type not specified')}</div>
+ ${x.url?`<div><a href="${esc(x.url)}" target="_blank" rel="noopener">Open source listing ↗</a></div>`:''}
+ ${x.notes?`<div>${esc(x.notes)}</div>`:''}
+ <div class="actions"><select aria-label="Lead status" onchange="updateStatus(${x.id},this.value)"><option ${x.status==='New'?'selected':''}>New</option><option ${x.status==='Contacted'?'selected':''}>Contacted</option><option ${x.status==='Interested'?'selected':''}>Interested</option><option ${x.status==='Not interested'?'selected':''}>Not interested</option><option ${x.status==='Applied'?'selected':''}>Applied</option></select><button class="danger" onclick="deleteLead(${x.id})">Delete</button></div>
+ </article>`).join(''):'<div class="empty">No matching saved leads.</div>';
+}
+window.updateStatus=(id,status)=>{leads=leads.map(x=>x.id===id?{...x,status}:x);save()};
+window.deleteLead=id=>{leads=leads.filter(x=>x.id!==id);save()};
+$('filter').addEventListener('input',render);
+$('searchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const country=$('country').value.trim()||'Worldwide',city=$('city').value.trim(),role=$('role').value,kind=$('kind').value,work=$('work').value,budget=$('budget').value;
+ const location=[city,country].filter(Boolean).join(' ');
+ const terms=[
+  `"${role}" ${location} ${kind} ${work} hiring`,
+  `"${role}" ${location} freelance project budget`,
+  `"looking for a ${role}" ${location}`,
+  `site:linkedin.com/jobs "${role}" ${location}`,
+  `site:upwork.com/freelance-jobs "${role}" ${location}`,
+  `site:indeed.com "${role}" ${location} job`
+ ];
+ if(budget!=='Any budget')terms.push(`"${role}" ${location} ${budget} paid job freelance`);
+ const engines=[
+  q=>'https://www.google.com/search?q='+encodeURIComponent(q),
+  q=>'https://www.bing.com/search?q='+encodeURIComponent(q)
+ ];
+ const links=terms.slice(0,6).map((q,i)=>({q,url:engines[i%2](q),engine:i%2===0?'Google':'Bing'}));
+ $('results').innerHTML='<div class="note">Search links are ready. Open them, inspect the original posts, and save only opportunities that explicitly request design help.</div>'+links.map((x,i)=>`<article class="lead"><div class="leadhead"><h3>Search ${i+1}: ${esc(x.engine)}</h3><span class="pill">Public web search</span></div><div class="meta">${esc(x.q)}</div><div class="actions"><a class="btn secondary" href="${x.url}" target="_blank" rel="noopener">Open search results ↗</a></div></article>`).join('');
+});
+const add=document.createElement('div');add.className='card';add.style.marginTop='16px';add.innerHTML=`<h2>Add a verified opportunity</h2>
+<label for="leadName">Job title / contact name</label><input id="leadName" placeholder="e.g. Freelance social media designer wanted">
+<label for="company">Company / client</label><input id="company" placeholder="Company name">
+<label for="leadCountry">Country / city</label><input id="leadCountry" placeholder="Location">
+<label for="leadUrl">Original job / source URL</label><input id="leadUrl" type="url" placeholder="https://...">
+<label for="leadRole">Service requested</label><input id="leadRole" placeholder="e.g. Social media posts">
+<label for="leadNotes">Evidence / notes</label><input id="leadNotes" placeholder="What exactly did the client request?">
+<button class="primary" id="addLead" type="button">＋ Save lead</button>`;
+document.querySelector('.layout > section:nth-child(2)').appendChild(add);
+$('addLead').addEventListener('click',()=>{
+ const name=$('leadName').value.trim(),company=$('company').value.trim(),url=$('leadUrl').value.trim();
+ if(!name){alert('Enter a job title or contact name first.');return}
+ if(url&&!/^https?:\/\//i.test(url)){alert('Enter a valid URL starting with http:// or https://');return}
+ leads.unshift({id:Date.now(),name,company,country:$('leadCountry').value.trim(),url,role:$('leadRole').value.trim(),notes:$('leadNotes').value.trim(),type:$('kind').value,status:'New'});
+ ['leadName','company','leadCountry','leadUrl','leadRole','leadNotes'].forEach(id=>$(id).value='');save();
+});
+$('export').addEventListener('click',()=>{
+ if(!leads.length){alert('No leads to export yet.');return}
+ const cols=['name','company','country','url','role','type','status','notes'];
+ const csv=[cols.join(','),...leads.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\r\\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='client-finder-leads.csv';a.click();URL.revokeObjectURL(a.href);
+});
+render();
+</script>
+</body></html>
