@@ -102,7 +102,7 @@ function renderSaved(){
  $('savedResults').innerHTML=list.length?list.map(x=>`<article class="lead">
  <div class="leadhead"><div><h3>${esc(x.name||'Untitled opportunity')}</h3><div class="meta">${esc(x.company||'Organization not specified')} · ${esc(x.country||'Location unavailable')}</div></div><span class="pill">${esc(x.status)}</span></div>
  <div class="meta">${esc(x.role||'Design opportunity')} · ${esc(x.type||'Type not specified')}</div>
- ${x.url?`<div><a href="${esc(x.url)}" target="_blank" rel="noopener">Open original listing ↗</a></div>`:''}
+ ${x.url?`<div><a href="${esc(x.url)}" target="_self">Open original listing ↗</a></div>`:''}
  ${x.notes?`<div>${esc(x.notes)}</div>`:''}
  <div class="actions"><select aria-label="Lead status" onchange="updateStatus(${x.id},this.value)"><option ${x.status==='New'?'selected':''}>New</option><option ${x.status==='Contacted'?'selected':''}>Contacted</option><option ${x.status==='Interested'?'selected':''}>Interested</option><option ${x.status==='Not interested'?'selected':''}>Not interested</option><option ${x.status==='Applied'?'selected':''}>Applied</option></select><button class="danger" onclick="deleteLead(${x.id})">Delete</button></div>
  </article>`).join():'<div class="empty">No matching saved leads.</div>';
@@ -122,7 +122,7 @@ function renderLive(items){
  <div class="leadhead"><h3>${esc(x.title||'Untitled result')}</h3><span class="pill">Potential lead</span></div>
  <div class="meta">${esc(x.source||'Public web result')}</div>
  <div>${esc(x.description||'No summary available. Open the original listing to review details.')}</div>
- <div class="actions"><a class="btn secondary" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">View original source ↗</a><button class="primary save-result" type="button" data-index="${i}" style="width:auto;margin:0">＋ Save lead</button></div>
+ <div class="actions"><a class="btn secondary" href="${esc(x.url)}" target="_self">View original source ↗</a><button class="primary save-result" type="button" data-index="${i}" style="width:auto;margin:0">＋ Save lead</button></div>
  </article>`).join('');
  document.querySelectorAll('.save-result').forEach(btn=>btn.addEventListener('click',()=>{const item=latestResults[Number(btn.dataset.index)];addSavedLead(item);btn.textContent='Saved';btn.disabled=true;}));
 }
